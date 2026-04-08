@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=yes">
+    <title>🐕‍🦺 ПАСПОРТ СЛУЖЕБНОЙ СОБАКИ - Ю-Тоби</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #2b4b3a 0%, #1a3b2a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+        }
+
+        .passport {
+            max-width: 1400px;
+            width: 100%;
+            background: #f5f0e3;
+            border-radius: clamp(16px, 4vw, 32px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            border: 2px solid #c9a959;
+        }
+
+        .passport-header {
+            background: linear-gradient(135deg, #0a3142 0%, #1e4b3e 100%);
+            padding: clamp(12px, 3vw, 20px) clamp(15px, 4vw, 35px);
+            display: flex;
+            align-items: center;
+            gap: clamp(10px, 3vw, 20px);
+            color: #ffd966;
+            border-bottom: 4px solid #c9a959;
+            flex-wrap: wrap;
+        }
+
+        .emblem {
+            font-size: clamp(2rem, 8vw, 3rem);
+            background: rgba(255,255,255,0.1);
+            padding: clamp(5px, 2vw, 10px);
+            border-radius: 50%;
+        }
+
+        .header-text {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .header-text h1 {
+            font-weight: 700;
+            font-size: clamp(1.2rem, 5vw, 2rem);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #ffd966;
+            text-shadow: 2px 2px 0 #0a3142;
+            line-height: 1.3;
+        }
+
+        .header-text p {
+            color: #e6e6d4;
+            font-size: clamp(0.8rem, 3vw, 1.1rem);
+        }
+
+        .passport-body {
+            padding: clamp(15px, 3vw, 30px);
+            background: #f5f0e3;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M20 20 L30 20 L25 30 Z" fill="%23e0d6c0" opacity="0.2"/></svg>');
+        }
+
+        .edit-mode [contenteditable="true"] {
+            border-bottom: 2px dashed #c9a959;
+            outline: none;
+            background-color: #fffbf0;
+            cursor: text;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        .edit-mode [contenteditable="true"]:hover {
+            background-color: #fff3d1;
+        }
+
+        .edit-mode [contenteditable="true"]:focus {
+            background-color: #ffffff;
+            border-bottom: 3px solid #0a3142;
+        }
+
+        [contenteditable="true"] {
+            border-bottom: 2px solid transparent;
+            cursor: default;
+            min-height: 1.2em;
+        }
+
+        td:empty::before,
+        .data-value:empty::before {
+            content: "✎ _____";
+            color: #aaa;
+            font-style: italic;
+            font-weight: normal;
+            font-size: 0.9em;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: clamp(16px, 4vw, 24px);
+            padding: clamp(15px, 3vw, 25px);
+            margin-bottom: clamp(15px, 3vw, 25px);
+            box-shadow: 0 5px 0 #b4946a;
+            border: 1px solid #d4b28c;
+        }
+
+        .section-title {
+            font-size: clamp(1.2rem, 5vw, 1.8rem);
+            font-weight: 800;
+            color: #1e4b3e;
+            border-left: clamp(8px, 2vw, 12px) solid #c9a959;
+            padding-left: clamp(10px, 2.5vw, 15px);
+            margin-bottom: clamp(15px, 3vw, 20px);
+            text-transform: uppercase;
+            background: linear-gradient(to right, #f0e7d6, transparent);
+            word-break: break-word;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .info-table tr {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 10px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #e0d0ba;
+            padding: 8px 0;
+        }
+
+        @media (max-width: 600px) {
+            .info-table tr {
+                grid-template-columns: 1fr;
+                gap: 4px;
+                background: #faf5ec;
+                border-radius: 12px;
+                padding: 12px;
+                margin-bottom: 12px;
+                border: 1px solid #d4b28c;
+            }
+            
+            .info-table td:first-child {
+                background: #e0d0ba;
+                padding: 6px 12px;
+                border-radius: 20px;
+                font-size: 0.85rem;
+                width: fit-content;
+            }
+            
+            .info-table td:last-child {
+                padding: 8px 8px 4px 8px;
+                font-size: 1.1rem;
+            }
+        }
+
+        .info-table td {
+            padding: 0;
+            border: none;
+            vertical-align: top;
+            word-break: break-word;
+        }
+
+        .info-table td:first-child {
+            font-weight: 600;
+            color: #4a3b28;
+            background: transparent;
+            border-right: none;
+            font-size: clamp(0.8rem, 2.5vw, 0.95rem);
+        }
+
+        .info-table td:last-child {
+            color: #1e3a4b;
+            font-weight: 500;
+            font-size: clamp(0.95rem, 3vw, 1.1rem);
+            padding-left: 10px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .data-block {
+            background: #faf5ec;
+            padding: 15px;
+            border-radius: 16px;
+            border-left: 6px solid #c9a959;
+            word-break: break-word;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .data-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #6b5a45;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        .data-value {
+            font-size: clamp(1rem, 3.5vw, 1.2rem);
+            font-weight: 600;
+            color: #0a3142;
+            line-height: 1.4;
+        }
+
+        .photo-section {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 25px;
+            background: #e7ddd0;
+            padding: clamp(15px, 3vw, 20px);
+            border-radius: clamp(20px, 4vw, 28px);
+            align-items: center;
+        }
+
+        .photo-frame {
+            flex: 0 1 220px;
+            min-width: 180px;
+            height: auto;
+            aspect-ratio: 220/240;
+            background: #b5aa99;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 5px solid #c9a959;
+            box-shadow: 0 5px 0 #8b7759;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 600px) {
+            .photo-frame {
+                flex: 0 1 200px;
+            }
+        }
+
+        .edit-mode .photo-frame {
+            cursor: pointer;
+        }
+
+        #animal-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #8b7f6a, #b5a386);
+            color: #2a2a1c;
+            font-size: 4rem;
+            text-align: center;
+        }
+
+        .photo-placeholder span {
+            font-size: clamp(0.8rem, 3vw, 1rem);
+            display: block;
+            padding: 0 5px;
+        }
+
+        .photo-hint {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.8);
+            color: #ffd966;
+            text-align: center;
+            padding: 8px;
+            transform: translateY(100%);
+            transition: transform 0.2s;
+            font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+            font-weight: 500;
+        }
+
+        .edit-mode .photo-frame:hover .photo-hint,
+        .edit-mode .photo-frame:active .photo-hint {
+            transform: translateY(0);
+        }
+
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .certificate-card {
+            background: #faf0e0;
+            border-radius: 20px;
+            padding: 20px;
+            border: 2px solid #c9a959;
+            box-shadow: 0 5px 0 #b4946a;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 0 #b4946a;
+        }
+
+        .certificate-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px dashed #c9a959;
+            padding-bottom: 10px;
+        }
+
+        .certificate-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0a3142;
+        }
+
+        .certificate-badge {
+            background: #c9a959;
+            color: #0a3142;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .certificate-content {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .certificate-info {
+            flex: 2;
+            min-width: 150px;
+        }
+
+        .certificate-info-item {
+            margin-bottom: 8px;
+        }
+
+        .certificate-info-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #7a5a3a;
+            font-weight: 700;
+        }
+
+        .certificate-info-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e4b3e;
+            word-break: break-word;
+            min-height: 1.5em;
+        }
+
+        .certificate-photo-frame {
+            flex: 0 1 150px;
+            min-width: 120px;
+            height: auto;
+            aspect-ratio: 150/120;
+            background: #b5aa99;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 4px solid #c9a959;
+            box-shadow: 0 4px 0 #8b7759;
+            position: relative;
+            cursor: pointer;
+            margin: 0 auto;
+        }
+
+        .certificate-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .certificate-placeholder {
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #8b7f6a, #b5a386);
+            color: #2a2a1c;
+            font-size: 2.5rem;
+            text-align: center;
+        }
+
+        .certificate-placeholder span {
+            font-size: 0.7rem;
+            display: block;
+            padding: 0 5px;
+            margin-top: 5px;
+        }
+
+        .certificate-hint {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.8);
+            color: #ffd966;
+            text-align: center;
+            padding: 6px;
+            transform: translateY(100%);
+            transition: transform 0.2s;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .edit-mode .certificate-photo-frame:hover .certificate-hint,
+        .edit-mode .certificate-photo-frame:active .certificate-hint {
+            transform: translateY(0);
+        }
+
+        .certificate-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            border-top: 1px solid #e0d0ba;
+            padding-top: 10px;
+            margin-top: 5px;
+        }
+
+        .certificate-date {
+            font-size: 0.85rem;
+            color: #6b5a45;
+            font-style: italic;
+        }
+
+        .add-certificate-btn {
+            background: #faf0e0;
+            border: 2px dashed #c9a959;
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #0a3142;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 20px;
+            box-shadow: 0 4px 0 #b4946a;
+        }
+
+        .add-certificate-btn:hover {
+            background: #ffeacb;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #b4946a;
+        }
+
+        .add-certificate-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #b4946a;
+        }
+
+        .edit-mode .add-certificate-btn {
+            cursor: pointer;
+        }
+
+        .history-section {
+            background: #faf0e0;
+            border-radius: clamp(16px, 4vw, 24px);
+            padding: clamp(20px, 4vw, 30px);
+            margin-top: 30px;
+            margin-bottom: 20px;
+            border: 2px solid #c9a959;
+            box-shadow: 0 8px 0 #b4946a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .history-section::before {
+            content: "📜";
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 4rem;
+            opacity: 0.1;
+            transform: rotate(15deg);
+        }
+
+        .history-title {
+            font-size: clamp(1.4rem, 5vw, 2rem);
+            font-weight: 800;
+            color: #0a3142;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #c9a959;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .history-title span {
+            background: #c9a959;
+            color: #0a3142;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+        }
+
+        .history-content {
+            font-size: clamp(1rem, 3vw, 1.1rem);
+            line-height: 1.7;
+            color: #2c3e50;
+            text-align: justify;
+            column-count: 2;
+            column-gap: 30px;
+            column-rule: 1px dashed #c9a959;
+        }
+
+        @media (max-width: 800px) {
+            .history-content {
+                column-count: 1;
+            }
+        }
+
+        .history-content p {
+            margin-bottom: 15px;
+            text-indent: 25px;
+        }
+
+        .history-content strong {
+            color: #1e4b3e;
+            font-weight: 700;
+        }
+
+        .history-footer {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px dashed #c9a959;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-style: italic;
+            color: #7a5a3a;
+        }
+
+        .control-panel {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            background: rgba(245, 240, 227, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 12px;
+            border-radius: 60px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 1px solid #c9a959;
+        }
+
+        .btn {
+            padding: clamp(8px, 2.5vw, 12px) clamp(15px, 3vw, 25px);
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: clamp(0.8rem, 2.5vw, 1rem);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 0 #7b5f3f;
+            transition: all 0.1s ease;
+            flex: 0 1 auto;
+            min-width: 100px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @media (max-width: 600px) {
+            .btn {
+                flex: 1 1 auto;
+                min-width: unset;
+                padding: 10px 8px;
+            }
+            
+            .btn span {
+                display: none;
+            }
+            
+            .btn-edit::after {
+                content: "Правка";
+            }
+            
+            .btn-save::after {
+                content: "Сохранить";
+            }
+            
+            .btn-reset::after {
+                content: "Сброс";
+            }
+        }
+
+        .btn:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 4px 0 #7b5f3f;
+        }
+
+        .btn-edit {
+            background: #c9a959;
+            color: #1e3a2f;
+        }
+
+        .btn-save {
+            background: #1e4b3e;
+            color: #ffd966;
+        }
+
+        .btn-reset {
+            background: #9a8b78;
+            color: #1e2f2a;
+        }
+
+        .mode-indicator {
+            background: #d4c5b2;
+            padding: clamp(6px, 2vw, 8px) clamp(15px, 3vw, 20px);
+            border-radius: 40px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: clamp(0.8rem, 2.5vw, 1rem);
+            border: 1px solid #c9a959;
+        }
+
+        .mode-indicator.edit {
+            background: #c9a959;
+            color: #1e3a2f;
+        }
+
+        .save-notification {
+            background: #2e7d5e;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            pointer-events: none;
+            font-weight: 600;
+        }
+
+        .save-notification.show {
+            opacity: 1;
+        }
+
+        #file-input, #cert-file-input {
+            display: none;
+        }
+
+        .footer-seal {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 25px;
+            padding: 15px 20px;
+            background: #d4c5b2;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: clamp(0.8rem, 2.5vw, 1rem);
+            border: 1px solid #c9a959;
+        }
+
+        @media (max-width: 600px) {
+            .footer-seal {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+            .btn, .photo-frame, .certificate-photo-frame, .add-certificate-btn {
+                cursor: pointer;
+            }
+            
+            .photo-hint, .certificate-hint {
+                transform: translateY(70%);
+            }
+            
+            .edit-mode .photo-frame:active .photo-hint,
+            .edit-mode .certificate-photo-frame:active .certificate-hint {
+                transform: translateY(0);
+            }
+            
+            .btn:active {
+                transform: translateY(4px);
+            }
+        }
+
+        .info-table td:last-child, 
+        .data-value {
+            font-weight: 600;
+            color: #0a3142;
+        }
+
+        .section-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .section-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #b4946a;
+        }
+
+        .history-section {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .history-section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 0 #b4946a;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #d4c5b2;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #c9a959;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b4946a;
+        }
+    </style>
+</head>
+<body>
+    <div class="passport" id="passport">
+        <div class="passport-header">
+            <div class="emblem">🐕‍🦺</div>
+            <div class="header-text">
+                <h1>ПАСПОРТ СЛУЖЕБНОЙ СОБАКИ</h1>
+                <p>АФМ РК · Кинологический центр</p>
+            </div>
+        </div>
+
+        <div class="passport-body">
+            <div class="control-panel">
+                <div class="mode-indicator view" id="modeIndicator">
+                    <span id="modeIcon">👁️</span>
+                    <span id="modeText">Просмотр</span>
+                </div>
+                <button class="btn btn-edit" id="editBtn" onclick="enableEditMode()" title="Редактировать">
+                    ✏️ <span>РЕДАКТИРОВАТЬ</span>
+                </button>
+                <button class="btn btn-save" id="saveBtn" onclick="saveAndLock()" disabled title="Сохранить">
+                    💾 <span>СОХРАНИТЬ</span>
+                </button>
+                <button class="btn btn-reset" id="resetBtn" onclick="resetToDefault()" title="Очистить всё">
+                    🔄 <span>ОЧИСТИТЬ</span>
+                </button>
+            </div>
+            <span class="save-notification" id="saveNotification">✓ Данные сохранены!</span>
+
+            <!-- ФОТО -->
+            <div class="photo-section">
+                <div class="photo-frame" id="photoFrame" onclick="handlePhotoClick()">
+                    <img id="animal-photo" src="WhatsApp Image 2026-04-08 at 09.02.29" alt="Фото Ю-Тоби">
+                    <div class="photo-placeholder" id="photo-placeholder">
+                        🐾
+                        <span>Ю-Тоби</span>
+                    </div>
+                    <div class="photo-hint" id="photoHint">📸 Нажмите для замены фото</div>
+                </div>
+                <input type="file" id="file-input" accept="image/*" onchange="loadPhoto(event)">
+                
+                <div style="flex:1; display: flex; align-items: center; min-width: 200px;">
+                    <div style="background: #0a3142; color: #ffd966; padding: 15px; border-radius: 20px; width: 100%; text-align: center; border: 2px solid #c9a959;">
+                        <span style="font-size: clamp(1.2rem, 4vw, 1.8rem); font-weight: 700;">АФМ РК</span><br>
+                        <span style="font-size: clamp(0.8rem, 2.5vw, 1rem);">СЛУЖЕБНАЯ СОБАКА · Ю-Тоби</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1. ОСНОВНЫЕ СВЕДЕНИЯ -->
+            <div class="section-card">
+                <div class="section-title">1. ОСНОВНЫЕ СВЕДЕНИЯ</div>
+                <table class="info-table">
+                    <tr><td>Регистрационный номер</td><td id="reg-number">238307000195</td>
+                    <tr>。<td>Чип (номер микрочипа)</td><td id="chip-number">398153604230210</td>
+                    <tr>。<td>Кличка собаки</td><td id="dog-name">«Кастомс Нарсери Ю-Тоби»</td>
+                    <tr>。<td>Порода</td><td id="breed">лабрадор</td>
+                    <tr>。<td>Пол</td><td id="gender">кобель</td>
+                    <tr>。<td>Дата рождения</td><td id="birth-date">26.04.2023 г.</td>
+                    <tr>。<td>Возраст</td><td id="age">3 года</td>
+                    <tr>。<td>Окрас</td><td id="color">палевый</td>
+                    <tr>。<td>Место происхождения</td><td id="origin">Кинологический центр АФМ РК г.Алматы</td>
+                    <tr>。<td>Дата поступления на службу</td><td id="service-start">2024 год</td>
+                </table>
+            </div>
+
+            <!-- 2. БИОЛОГИЧЕСКИЕ И ВЕТЕРИНАРНЫЕ ДАННЫЕ -->
+            <div class="section-card">
+                <div class="section-title">2. БИОЛОГИЧЕСКИЕ И ВЕТЕРИНАРНЫЕ ДАННЫЕ</div>
+                <table class="info-table">
+                    <tr>。<td>Вес</td><td id="weight">35кг</td>
+                    <tr>。<td>Рост</td><td id="height">38 см</td>
+                    <tr>。<td>Группа крови</td><td id="blood-type">Не имеется</td>
+                    <tr>。<td>Тип ВНД</td><td id="nervous-type">Сангвиничный-флегматик</td>
+                    <tr>。<td>Зрение</td><td id="vision">в пределах нормы</td>
+                    <tr>。<td>Слух</td><td id="hearing">в пределах нормы</td>
+                    <tr>。<td>Обоняние</td><td id="smell">в пределах нормы</td>
+                    <tr>。<td>Недостатки и пороки</td><td id="defects">нет</td>
+                    <tr>。<td>Хронические заболевания</td><td id="chronic">нет</td>
+                    <tr>。<td>Аллергии</td><td id="allergies">нет</td>
+                    <tr>。<td>Нежелательные связи и реакции поведения</td><td id="behavior">нет</td>
+                    <tr>。<td>Номер ветеринарного паспорта</td><td id="vet-passport">102272</td>
+                    <tr>。<td>Пригодность к службе</td><td id="conclusion">Пригодна к поисковой службе</td>
+                    <tr>。<td>Рекомендуемый метод дрессировки</td><td id="training-method">Игровой</td>
+                </table>
+            </div>
+
+            <!-- 3. ПОДГОТОВКА И СПЕЦИАЛИЗАЦИЯ -->
+            <div class="section-card">
+                <div class="section-title">3. ПОДГОТОВКА И СПЕЦИАЛИЗАЦИЯ</div>
+                <table class="info-table">
+                    <tr>。<td>Направление подготовки</td><td id="specialization">Поисковая служба</td>
+                    <tr>。<td>На что обучена</td><td id="trained-for">поиск наркотических средств</td>
+                    <tr>。<td>Дата начала обучения</td><td id="training-start">01.08.2025г</td>
+                    <tr>。<td>Дата завершения обучения</td><td id="training-end">02.09.2025г</td>
+                    <tr>。<td>Учебный центр</td><td id="training-center">Кинологический центр АФМ РК</td>
+                    <tr>。<td>Уровень подготовки</td><td id="training-level">повышение квалификации месячный курс по поиску наркотических средств в том числе и синтетических</td>
+                    <tr>。<td>Сертификаты</td><td id="certificates">00881, 2025г</td>
+                </table>
+            </div>
+
+            <!-- 4. КИНОЛОГ -->
+            <div class="section-card">
+                <div class="section-title">4. КИНОЛОГ</div>
+                <table class="info-table">
+                    <tr>。<td>ФИО кинолога</td><td id="handler-name">Юсупов Мирзабек Агабекович</td>
+                    <tr>。<td>Должность</td><td id="handler-position">оперуполномоченный по ОВД кинологического отдела ДЭР по Туркестанской области</td>
+                    <tr>。<td>Звание</td><td id="handler-rank">Майор СЭР</td>
+                    <tr>。<td>Контакт</td><td id="handler-contact"></td>
+                    <tr>。<td>Дата закрепления за собакой</td><td id="handler-assign-date">2025 год</td>
+                </table>
+            </div>
+
+            <!-- 5. СЛУЖЕБНАЯ ДЕЯТЕЛЬНОСТЬ -->
+            <div class="section-card">
+                <div class="section-title">5. СЛУЖЕБНАЯ ДЕЯТЕЛЬНОСТЬ</div>
+                <table class="info-table">
+                    <tr>。<td>Количество результативных обнаружений по контрабанде</td><td id="detections">3 факта</td>
+                    <tr>。<td>Участие в операциях с правоохранительными органами</td><td id="operations">6 факта</td>
+                    <tr>。<td>Раскрытые преступления (результативность)</td><td id="crimes-solved">9 фактов</td>
+                    <tr>。<td>Награды</td><td id="awards">нет</td>
+                    <tr>。<td>Дисциплинарные отметки</td><td id="disciplinary">нет</td>
+                </table>
+            </div>
+
+            <!-- 6. МЕДИЦИНСКИЙ КОНТРОЛЬ -->
+            <div class="section-card">
+                <div class="section-title">6. МЕДИЦИНСКИЙ КОНТРОЛЬ</div>
+                <table class="info-table">
+                    <tr>。<td>Дата вакцинации</td><td id="vaccination-date">Март 2025г</td>
+                    <tr>。<td>Тип вакцины</td><td id="vaccine-type">Нобивак «Lepto» серия: А716А01 срок годности до 04.2025г., Нобивак «Rabies» серия: А595А01 срок годности до 03.2026г., Нобивак «DHPPI серия: А74901 срок годности до 08.2025г.</td>
+                    <tr>。<td>Обработка от паразитов</td><td id="parasite-treatment">Декабрь 2025г</td>
+                    <tr>。<td>Осмотр ветеринара</td><td id="vet-exam">Еженедельно</td>
+                    <tr>。<td>Травмы</td><td id="injuries">нет</td>
+                    <tr>。<td>Лечение</td><td id="treatment">-</td>
+                </table>
+            </div>
+
+            <!-- 7. ТРЕНИРОВКИ -->
+            <div class="section-card">
+                <div class="section-title">7. ТРЕНИРОВКИ</div>
+                <table class="info-table">
+                    <tr>。<td>Дата тренировки</td><td id="training-date">07-08 марта 2026г</td>
+                    <tr>。<td>Вид тренировки</td><td id="training-type">Поиск НС в помещении и на автотранспорте</td>
+                    <tr>。<td>Результат</td><td id="training-result">хорошо</td>
+                    <tr>。<td>Оценка</td><td id="training-grade">хорошо</td>
+                </table>
+            </div>
+
+            <!-- 8. ДОПОЛНИТЕЛЬНЫЕ ДАННЫЕ -->
+            <div class="section-card">
+                <div class="section-title">8. ДОПОЛНИТЕЛЬНЫЕ ДАННЫЕ</div>
+                <div class="grid-2">
+                    <div class="data-block"><div class="data-label">Особенности характера</div><div class="data-value" id="character">активная</div></div>
+                    <div class="data-block"><div class="data-label">Любимая игрушка / мотивация</div><div class="data-value" id="favorite-toy">Матерчатая игрушка</div></div>
+                    <div class="data-block"><div class="data-label">Уровень агрессии</div><div class="data-value" id="aggression-level">уравновешенный</div></div>
+                    <div class="data-block"><div class="data-label">Реакция на выстрел</div><div class="data-value" id="shot-reaction">спокойный</div></div>
+                    <div class="data-block"><div class="data-label">Работоспособность</div><div class="data-value" id="performance">активный</div></div>
+                    <div class="data-block"><div class="data-label">Рацион питания</div><div class="data-value" id="diet">Сухой корм по рациону</div></div>
+                    <div class="data-block"><div class="data-label">График работы и отдых</div><div class="data-value" id="schedule"></div></div>
+                    <div class="data-block"><div class="data-label">Родословная</div><div class="data-value" id="pedigree">имеется</div></div>
+                    <div class="data-block"><div class="data-label">Дата списания со службы</div><div class="data-value" id="retirement-date">2031г.</div></div>
+                </div>
+            </div>
+
+            <!-- СЕРТИФИКАТЫ -->
+            <div class="section-card">
+                <div class="section-title">📜 СЕРТИФИКАТЫ И ДИПЛОМЫ</div>
+                <div class="certificates-grid" id="certificates-container">
+                    <div class="certificate-card" id="cert-card-0">
+                        <div class="certificate-header">
+                            <div class="certificate-title">
+                                <span id="cert-number-0">СЕРТИФИКАТ № 00881</span>
+                            </div>
+                            <div class="certificate-badge">2025</div>
+                        </div>
+                        <div class="certificate-content">
+                            <div class="certificate-info">
+                                <div class="certificate-info-item">
+                                    <div class="certificate-info-label">Наименование</div>
+                                    <div class="certificate-info-value" id="cert-name-0">Повышение квалификации: поиск наркотических средств (в т.ч. синтетических)</div>
+                                </div>
+                                <div class="certificate-info-item">
+                                    <div class="certificate-info-label">Дата выдачи</div>
+                                    <div class="certificate-info-value" id="cert-date-0">2025г</div>
+                                </div>
+                            </div>
+                            <div class="certificate-photo-frame" onclick="handleCertPhotoClick(0)">
+                                <img id="cert-photo-0" class="certificate-photo" src="WhatsApp Image 2026-04-08 at 09.14.36" alt="Фото сертификата">
+                                <div class="certificate-placeholder" id="cert-placeholder-0">
+                                    📄
+                                    <span>Нажмите для фото</span>
+                                </div>
+                                <div class="certificate-hint" id="certHint0">📸 Нажмите для замены фото</div>
+                            </div>
+                        </div>
+                        <div class="certificate-footer">
+                            <div class="certificate-date">КЦ АФМ РК</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="add-certificate-btn" id="addCertificateBtn" onclick="addNewCertificate()">
+                    <span>➕</span> ДОБАВИТЬ НОВЫЙ СЕРТИФИКАТ
+                </div>
+                <input type="file" id="cert-file-input" accept="image/*" onchange="loadCertPhoto(event)" style="display: none;">
+            </div>
+
+            <!-- ИСТОРИЯ ПОРОДЫ: ЛАБРАДОР -->
+            <div class="history-section">
+                <div class="history-title">
+                    📖 ИСТОРИЯ ПОРОДЫ: ЛАБРАДОР-РЕТРИВЕР
+                    <span>XIX век</span>
+                </div>
+                <div class="history-content">
+                    <p><strong>Происхождение породы лабрадор-ретривер</strong> берёт начало на острове <strong>Ньюфаундленд</strong> в <strong>XIX веке</strong>. Предками лабрадоров были местные собаки, которых использовали рыбаки для помощи в вытягивании сетей из воды и доставки добычи.</p>
+                    
+                    <p>Английские аристократы, посещавшие Канаду, заметили этих удивительных собак и начали ввозить их в <strong>Англию</strong>. Именно в Великобритании началась целенаправленная селекция породы. Название «лабрадор» происходит от <strong>Лабрадорского моря</strong>, хотя сами собаки появились на соседнем острове Ньюфаундленд.</p>
+                    
+                    <p><strong>Официальное признание порода</strong> получила в <strong>1903 году</strong>, когда Английский кинологический клуб зарегистрировал лабрадоров как отдельную породу. С тех пор лабрадоры стали одними из самых популярных служебных и семейных собак в мире благодаря своему дружелюбному характеру, высокому интеллекту и отличным рабочим качествам.</p>
+                </div>
+                <div class="history-footer">
+                    <span>🐾 Страна происхождения: Великобритания</span>
+                    <span>🏆 Официальное признание: 1903 год</span>
+                    <span>📅 Предки: ньюфаундлендские собаки</span>
+                </div>
+            </div>
+
+            <div class="footer-seal">
+                <div>📅 Дата: _______________</div>
+                <div>🐾 Подпись: _______________</div>
+                <div>🖊️ М.П.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const editableFields = [
+            'reg-number', 'chip-number', 'dog-name', 'breed', 'gender', 'birth-date', 'age', 'color', 'origin', 'service-start',
+            'weight', 'height', 'blood-type', 'nervous-type', 'vision', 'hearing', 'smell', 'defects', 'chronic', 'allergies',
+            'behavior', 'vet-passport', 'conclusion', 'training-method', 'specialization', 'trained-for', 'training-start',
+            'training-end', 'training-center', 'training-level', 'certificates', 'handler-name', 'handler-position', 'handler-rank',
+            'handler-contact', 'handler-assign-date', 'detections', 'operations', 'crimes-solved', 'awards', 'disciplinary',
+            'vaccination-date', 'vaccine-type', 'parasite-treatment', 'vet-exam', 'injuries', 'treatment', 'training-date',
+            'training-type', 'training-result', 'training-grade', 'character', 'favorite-toy', 'aggression-level', 'shot-reaction',
+            'performance', 'diet', 'schedule', 'pedigree', 'retirement-date'
+        ];
+
+        let certificateCount = 1;
+        let currentCertFrame = null;
+
+        function enableEditMode() {
+            document.getElementById('passport').classList.add('edit-mode');
+            editableFields.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.setAttribute('contenteditable', 'true');
+            });
+            
+            for (let i = 0; i < certificateCount; i++) {
+                const certNumber = document.getElementById(`cert-number-${i}`);
+                const certName = document.getElementById(`cert-name-${i}`);
+                const certDate = document.getElementById(`cert-date-${i}`);
+                
+                if (certNumber) certNumber.setAttribute('contenteditable', 'true');
+                if (certName) certName.setAttribute('contenteditable', 'true');
+                if (certDate) certDate.setAttribute('contenteditable', 'true');
+            }
+            
+            document.getElementById('modeIndicator').className = 'mode-indicator edit';
+            document.getElementById('modeIcon').innerHTML = '✏️';
+            document.getElementById('modeText').innerHTML = 'Редактирование';
+            document.getElementById('editBtn').disabled = true;
+            document.getElementById('saveBtn').disabled = false;
+            document.getElementById('photoHint').innerHTML = '📸 Нажмите для замены фото';
+            updateCertHints('📸 Нажмите для загрузки фото');
+        }
+
+        function disableEditMode() {
+            document.getElementById('passport').classList.remove('edit-mode');
+            editableFields.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.removeAttribute('contenteditable');
+            });
+            
+            for (let i = 0; i < certificateCount; i++) {
+                const certNumber = document.getElementById(`cert-number-${i}`);
+                const certName = document.getElementById(`cert-name-${i}`);
+                const certDate = document.getElementById(`cert-date-${i}`);
+                
+                if (certNumber) certNumber.removeAttribute('contenteditable');
+                if (certName) certName.removeAttribute('contenteditable');
+                if (certDate) certDate.removeAttribute('contenteditable');
+            }
+            
+            document.getElementById('modeIndicator').className = 'mode-indicator view';
+            document.getElementById('modeIcon').innerHTML = '👁️';
+            document.getElementById('modeText').innerHTML = 'Просмотр';
+            document.getElementById('editBtn').disabled = false;
+            document.getElementById('saveBtn').disabled = true;
+            document.getElementById('photoHint').innerHTML = '📸 Включите режим редактирования';
+            updateCertHints('📸 Включите режим редактирования');
+        }
+
+        function updateCertHints(text) {
+            for (let i = 0; i < certificateCount; i++) {
+                const hint = document.getElementById(`certHint${i}`);
+                if (hint) hint.innerHTML = text;
+            }
+        }
+
+        function saveAndLock() {
+            saveAllChanges();
+            disableEditMode();
+        }
+
+        function saveAllChanges() {
+            const data = {};
+            editableFields.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) data[id] = el.innerHTML;
+            });
+            localStorage.setItem('yutobiDogData', JSON.stringify(data));
+            
+            const photo = document.getElementById('animal-photo');
+            if (photo.src) localStorage.setItem('yutobiDogPhoto', photo.src);
+            
+            for (let i = 0; i < certificateCount; i++) {
+                const certPhoto = document.getElementById(`cert-photo-${i}`);
+                const certNumber = document.getElementById(`cert-number-${i}`);
+                const certName = document.getElementById(`cert-name-${i}`);
+                const certDate = document.getElementById(`cert-date-${i}`);
+                
+                if (certPhoto && certPhoto.src) {
+                    localStorage.setItem(`yutobiCertPhoto${i}`, certPhoto.src);
+                }
+                if (certNumber) {
+                    localStorage.setItem(`yutobiCertNumber${i}`, certNumber.innerHTML);
+                }
+                if (certName) {
+                    localStorage.setItem(`yutobiCertName${i}`, certName.innerHTML);
+                }
+                if (certDate) {
+                    localStorage.setItem(`yutobiCertDate${i}`, certDate.innerHTML);
+                }
+            }
+            
+            const notification = document.getElementById('saveNotification');
+            notification.classList.add('show');
+            setTimeout(() => notification.classList.remove('show'), 2000);
+        }
+
+        function loadSavedData() {
+            const saved = localStorage.getItem('yutobiDogData');
+            if (saved) {
+                const data = JSON.parse(saved);
+                Object.keys(data).forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.innerHTML = data[id];
+                });
+            }
+            
+            const savedPhoto = localStorage.getItem('yutobiDogPhoto');
+            if (savedPhoto) {
+                const img = document.getElementById('animal-photo');
+                const placeholder = document.getElementById('photo-placeholder');
+                img.src = savedPhoto;
+                img.style.display = 'block';
+                placeholder.style.display = 'none';
+            }
+            
+            for (let i = 0; i < 5; i++) {
+                const savedCertPhoto = localStorage.getItem(`yutobiCertPhoto${i}`);
+                const savedCertNumber = localStorage.getItem(`yutobiCertNumber${i}`);
+                const savedCertName = localStorage.getItem(`yutobiCertName${i}`);
+                const savedCertDate = localStorage.getItem(`yutobiCertDate${i}`);
+                
+                if (savedCertPhoto || savedCertNumber || savedCertName || savedCertDate) {
+                    setTimeout(() => {
+                        const certImg = document.getElementById(`cert-photo-${i}`);
+                        const certPlaceholder = document.getElementById(`cert-placeholder-${i}`);
+                        if (certImg && certPlaceholder && savedCertPhoto) {
+                            certImg.src = savedCertPhoto;
+                            certImg.style.display = 'block';
+                            certPlaceholder.style.display = 'none';
+                        }
+                        
+                        const certNumber = document.getElementById(`cert-number-${i}`);
+                        if (certNumber && savedCertNumber) certNumber.innerHTML = savedCertNumber;
+                        
+                        const certName = document.getElementById(`cert-name-${i}`);
+                        if (certName && savedCertName) certName.innerHTML = savedCertName;
+                        
+                        const certDate = document.getElementById(`cert-date-${i}`);
+                        if (certDate && savedCertDate) certDate.innerHTML = savedCertDate;
+                    }, 100 * i);
+                }
+            }
+        }
+
+        function handlePhotoClick() {
+            if (document.getElementById('passport').classList.contains('edit-mode')) {
+                document.getElementById('file-input').click();
+            } else {
+                alert('Включите режим редактирования!');
+            }
+        }
+
+        function handleCertPhotoClick(certIndex) {
+            if (document.getElementById('passport').classList.contains('edit-mode')) {
+                currentCertFrame = certIndex;
+                document.getElementById('cert-file-input').click();
+            } else {
+                alert('Включите режим редактирования!');
+            }
+        }
+
+        function loadPhoto(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.getElementById('animal-photo');
+                    const placeholder = document.getElementById('photo-placeholder');
+                    img.src = e.target.result;
+                    img.style.display = 'block';
+                    placeholder.style.display = 'none';
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function loadCertPhoto(event) {
+            const file = event.target.files[0];
+            if (file && currentCertFrame !== null) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const certImg = document.getElementById(`cert-photo-${currentCertFrame}`);
+                    const certPlaceholder = document.getElementById(`cert-placeholder-${currentCertFrame}`);
+                    if (certImg && certPlaceholder) {
+                        certImg.src = e.target.result;
+                        certImg.style.display = 'block';
+                        certPlaceholder.style.display = 'none';
+                    }
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function addNewCertificate() {
+            const container = document.getElementById('certificates-container');
+            const index = certificateCount;
+            
+            const certHtml = `
+                <div class="certificate-card" id="cert-card-${index}">
+                    <div class="certificate-header">
+                        <div class="certificate-title">
+                            <span id="cert-number-${index}">СЕРТИФИКАТ № ${String(index + 1).padStart(3, '0')}</span>
+                        </div>
+                        <div class="certificate-badge">НОВЫЙ</div>
+                    </div>
+                    <div class="certificate-content">
+                        <div class="certificate-info">
+                            <div class="certificate-info-item">
+                                <div class="certificate-info-label">Наименование</div>
+                                <div class="certificate-info-value" id="cert-name-${index}"></div>
+                            </div>
+                            <div class="certificate-info-item">
+                                <div class="certificate-info-label">Дата выдачи</div>
+                                <div class="certificate-info-value" id="cert-date-${index}"></div>
+                            </div>
+                        </div>
+                        <div class="certificate-photo-frame" onclick="handleCertPhotoClick(${index})">
+                            <img id="cert-photo-${index}" class="certificate-photo" src="" alt="Фото сертификата ${index + 1}">
+                            <div class="certificate-placeholder" id="cert-placeholder-${index}">
+                                📄
+                                <span>Нажмите для фото</span>
+                            </div>
+                            <div class="certificate-hint" id="certHint${index}">📸 ${document.getElementById('passport').classList.contains('edit-mode') ? 'Нажмите для загрузки фото' : 'Включите режим редактирования'}</div>
+                        </div>
+                    </div>
+                    <div class="certificate-footer">
+                        <div class="certificate-date"></div>
+                    </div>
+                </div>
+            `;
+            
+            container.insertAdjacentHTML('beforeend', certHtml);
+            certificateCount++;
+            
+            if (document.getElementById('passport').classList.contains('edit-mode')) {
+                document.getElementById(`cert-number-${index}`).setAttribute('contenteditable', 'true');
+                document.getElementById(`cert-name-${index}`).setAttribute('contenteditable', 'true');
+                document.getElementById(`cert-date-${index}`).setAttribute('contenteditable', 'true');
+            }
+        }
+
+        function resetToDefault() {
+            if (confirm('Очистить все данные? Это действие нельзя отменить.')) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSavedData();
+            disableEditMode();
+        });
+    </script>
+</body>
+</html>
